@@ -58,8 +58,23 @@ log2 := NewZLogger(&Options{
     Stack:      StackOff,
     Writer:     SafeWriter(),
 })
-log2.Info("hello world")
+log2.Info("hello ... world") // >= 64k
 time.Sleep(time.Second)
+
+// 写入日志文件
+writer, err := NewTimeRotatingWriter("log", WithConsole(true))
+if err != nil {
+    t.Fatal(err)
+    return
+}
+log3 := NewZLogger(&Options{
+    Writer: writer,
+})
+
+// 流式
+log3 := NewZLogger(&Options{
+    Writer: SafeWriter(writer),
+})
 ```
 
 ```go

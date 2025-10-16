@@ -27,5 +27,6 @@ go.work.sum
 
 .idea/
 dist/
+log/
 
 .DS_Store

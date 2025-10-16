@@ -1,6 +1,7 @@
 package zlog
 
 import (
+	"context"
 	"io"
 	"log/slog"
 	"testing"
@@ -35,6 +36,28 @@ func TestLogger(t *testing.T) {
 	log2.Info("hello world2")
 	log2.Info("hello world3")
 	time.Sleep(time.Second)
+
+	// 写入日志文件
+	writer, err := NewTimeRotatingWriter("log", WithConsole(true))
+	if err != nil {
+		t.Fatal(err)
+		return
+	}
+	log3 := NewZLogger(&Options{
+		Writer: writer,
+	})
+	ticker := time.NewTicker(time.Second)
+	defer ticker.Stop()
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	defer cancel()
+	for {
+		select {
+		case <-ticker.C:
+			log3.Info("hello world")
+		case <-ctx.Done():
+			return
+		}
+	}
 }
 
 func BenchmarkParallelZlog(b *testing.B) {
