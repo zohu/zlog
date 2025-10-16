@@ -3,7 +3,7 @@ package zlog
 var zlog *Logger
 
 func init() {
-	zlog = NewZLogger(nil)
+	zlog = NewZLogger(&Options{})
 }
 func WithOptions(options *Options) {
 	zlog = NewZLogger(options)

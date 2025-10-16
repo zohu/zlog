@@ -23,7 +23,7 @@ const (
 	ANSISource = "\033[34;4m"
 )
 const (
-	StackDefaultSkip = 5
+	StackDefaultSkip = 6
 )
 
 type TextHandler struct {
